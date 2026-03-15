@@ -1,0 +1,36 @@
+▲ Next.js 16.1.6 (Turbopack)
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 3.8s
+  Running TypeScript ...
+
+---STDERR---
+⚠ The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+Found 1 warning while optimizing generated CSS:
+
+[2m│   }[22m
+[2m│ }[22m
+[2m│[22m @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap');
+[2m┆[22m        [33m[2m^--[22m @import rules must precede all rules aside from @charset and @layer statements[39m
+[2m┆[22m
+[2m│ :root {[22m
+[2m│   --background: #fefcf3;[22m
+
+Failed to compile.
+
+./src/app/(auth)/login/page.tsx:40:19
+Type error: Type '() => Promise<{ error: string; } | undefined>' is not assignable to type 'string | ((formData: FormData) => void | Promise<void>) | undefined'.
+  Type '() => Promise<{ error: string; } | undefined>' is not assignable to type '(formData: FormData) => void | Promise<void>'.
+    Type 'Promise<{ error: string; } | undefined>' is not assignable to type 'void | Promise<void>'.
+      Type 'Promise<{ error: string; } | undefined>' is not assignable to type 'Promise<void>'.
+        Type '{ error: string; } | undefined' is not assignable to type 'void'.
+          Type '{ error: string; }' is not assignable to type 'void'.
+
+[0m [90m 38 |[39m           [33m<[39m[33mdiv[39m className[33m=[39m[32m"space-y-3"[39m[33m>[39m
+ [90m 39 |[39m             {[90m/* Google */[39m}
+[31m[1m>[22m[39m[90m 40 |[39m             [33m<[39m[33mform[39m action[33m=[39m{() [33m=>[39m signInWithGoogle(redirect)}[33m>[39m
+ [90m    |[39m                   [31m[1m^[22m[39m
+ [90m 41 |[39m               [33m<[39m[33mButton[39m
+ [90m 42 |[39m                 type[33m=[39m[32m"submit"[39m
+ [90m 43 |[39m                 variant[33m=[39m[32m"outline"[39m[0m
+Next.js build worker exited with code: 1 and signal: null

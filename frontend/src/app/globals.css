@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* 核心视觉语言：色板 */
+  --color-primary: #f97316; /* Orange-500 */
+  --color-primary-light: #fb923c;
+  --color-primary-dark: #ea580c;
+  
+  --color-secondary: #10b981; /* Emerald-500 */
+  --color-secondary-light: #34d399;
+  --color-secondary-dark: #059669;
+
+  --color-accent: #f43f5e; /* Rose-500 */
+  
+  /* 中性色 (Slate 系列) 默认浅色 */
+  --color-surface: #ffffff;
+  --color-surface-hover: #f8fafc; /* Slate-50 */
+  --color-border: #e2e8f0; /* Slate-200 */
+  --color-muted: #64748b; /* Slate-500 */
+  --color-background: #f8fafc; /* Slate-50 */
+  --color-foreground: #0f172a; /* Slate-900 */
+  
+  --font-sans: 'Inter', 'Plus Jakarta Sans', system-ui, sans-serif;
+  
+  /* 圆角规范 */
+  --radius-xl: 1rem;       /* 16px */
+  --radius-2xl: 1.25rem;   /* 20px */
+  --radius-3xl: 1.5rem;    /* 24px */
+  
+  /* 投影规范 */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05); /* 柔和阴影 */
+}
+
+/* 🌙 暗色模式支持策略：基于 Tailwind dark 类 */
+.dark {
+  --color-background: #020617; /* Slate-950 */
+  --color-foreground: #f8fafc; /* Slate-50 */
+  --color-surface: #0f172a; /* Slate-900 */
+  --color-surface-hover: #1e293b; /* Slate-800 */
+  --color-border: #334155; /* Slate-700 */
+  --color-muted: #94a3b8; /* Slate-400 */
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--color-border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-muted); }
+
+/* Focus反馈交互：Focus 边框变Primary自带外发光环 */
+:focus-visible {
+  outline: none;
+  border-color: var(--color-primary) !important;
+  box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.15) !important; /* Ring effect */
+}
+
+/* Animation keyframes */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.4); }
+  50% { box-shadow: 0 0 0 8px rgba(249, 115, 22, 0); }
+}
+
+.animate-fade-in { animation: fadeIn 0.5s ease-out forwards; }
+.animate-slide-up { animation: slideUp 0.6s ease-out forwards; }
+.animate-pulse-glow { animation: pulse-glow 2s infinite; }
+
+/* Utilities */
+.scrollbar-none {
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
